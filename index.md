@@ -12,19 +12,19 @@ WaveMod processes microphone recordings, imported audio, sheet music images and 
 
 If you turn on iCloud Sync in Project File, WaveMod uses Apple’s CloudKit to sync saved projects, personal presets and the audio they reference to your private iCloud database. Active working music and Undo stay on your device. Turning sync off stops syncing on that device. To remove a synced item, delete it while sync is on so the deletion can reach other devices. Older copies may remain in recovery storage, exports or backups. You can manage your iCloud storage through Apple.
 
-## Optional feature usage
+## Optional usage data
 
-WaveMod collects feature counts only if you choose Share feature usage. You can continue without sharing and change your choice anytime in Project File → Usage Data. We use these counts solely to learn how often features such as the DJ deck or a filter are used across the WaveMod community. We never sell the counts or give them to third parties for their own use.
+WaveMod collects feature counts and device activity counts only if you choose Share usage data. People who previously shared feature counts must opt in again before this expanded collection begins. You can continue without sharing and change your choice anytime in Project File → Usage Data. We use these counts solely to understand feature use, the device models and families running WaveMod, daily and monthly active installations, and app sessions across the WaveMod community. We never sell the counts or give them to third parties for their own use.
 
-A report includes feature names and counts, a calendar day, a format version and a random batch ID so retries count only once. Reports exclude music, recordings, project names, control values, email addresses and persistent user or device IDs.
+Feature reports include feature names and counts, a calendar day, a format version and a random batch ID so retries count only once. Separate device activity reports include the hardware model identifier and device family, a calendar day, active-installation contributions and session counts, and their own random batch IDs. Active-installation contributions are counted once per local installation per day and month; reinstalling or resetting local app data can count as a new installation. These are installation counts, not counts of distinct people. Device activity and feature reports are aggregated separately; they do not connect feature use to a device model. Usage reports exclude music, recordings, project names, control values, email addresses, personal device names and persistent user or unique device IDs. Hardware model identifiers describe a model shared by many devices, not an individual device.
 
-WaveMod uses Firebase App Check and Apple App Attest to verify uploads. Google Cloud Run receives reports and Firestore combines them into daily totals. Short-lived batch receipts prevent duplicate counts, and daily intake totals limit uploads. Google and Apple process technical information to operate these services. Network and security logs may include IP addresses, request times and response codes.
+WaveMod uses Firebase App Check and Apple App Attest to verify uploads. Google Cloud Run receives reports and Firestore combines them into daily feature totals and separate device activity totals. Short-lived batch receipts prevent duplicate counts, and daily intake totals limit uploads. Google and Apple process technical information to operate these services. Network and security logs may include IP addresses, request times and response codes.
 
 ## Usage retention and withdrawal
 
-We currently keep daily feature totals for a few months to understand usage trends. Batch receipts and intake counts have shorter retention periods. Expired records are removed asynchronously. Infrastructure logs have their own security and operational retention settings.
+We currently keep feature and device activity totals for a few months to understand usage trends. Batch receipts and intake counts have shorter retention periods. Expired records are removed asynchronously. Infrastructure logs have their own security and operational retention settings.
 
-You can switch sharing off at any time in Project File → Usage Data. This stops collection and clears reports waiting on that device. An upload already in progress may have reached the server. Once counts are combined, we cannot identify which part of a daily total came from you or subtract it individually.
+You can switch sharing off at any time in Project File → Usage Data. This stops collection and clears reports waiting on that device. An upload already in progress may have reached the server. Once counts are combined, we cannot identify which part of an aggregated total came from you or subtract it individually.
 
 ## Purchases and support
 
