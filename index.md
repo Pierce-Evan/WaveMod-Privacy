@@ -1,30 +1,46 @@
 # WaveMod Privacy Policy
 
-Last updated December 3, 2026
+Last updated December 15, 2026
 
-WaveMod is published by Evan Pierce. You can make music without creating a WaveMod account. WaveMod claims no ownership of the music you create.
+Evan Pierce publishes WaveMod. You can make music without a WaveMod account, without downloading AI models and without sharing usage data. WaveMod claims no ownership of the music you create.
 
 ## Your music
 
-WaveMod processes microphone recordings, imported audio, sheet music images and generated parts on your device. It asks for device permissions when you use features that need them. You can change those permissions in Settings. If you export music or share a project, you choose its destination. Device backups may also include local files, depending on your Apple settings.
+WaveMod processes microphone recordings, imported audio, sheet music images and musical prompts on your device. It asks for device permissions when you use features that need them. You can change those permissions in Settings. If you export music or share a project, you choose its destination. Device backups may include local files, depending on your Apple settings.
+
+## Optional AI models and downloads
+
+Google DeepMind developed the [Magenta](https://magenta.withgoogle.com/) models used in WaveMod. Collider uses [Magenta RealTime 2](https://huggingface.co/google/magenta-realtime-2). Accompaniment and Describe a Sound share [Magenta RealTime 3](https://huggingface.co/google/magenta-realtime-3). Google LLC holds the copyright in the model weights and makes them available under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Hugging Face hosts the files in Google’s repositories.
+
+When you choose to download or repair a model, WaveMod requests the files it needs over HTTPS. Hugging Face and its file delivery providers can receive your IP address, the requested file paths, the time of the request and technical information about the connection. This happens even if usage sharing is off. See the [Hugging Face privacy policy](https://huggingface.co/privacy).
+
+WaveMod generates audio on your device. It does not send your prompts, recordings, projects or generated audio to Google or Hugging Face for model downloads or generation. Automatic recovery checks local files. You can remove downloaded models in Project File → Manage Downloads without deleting your saved music.
 
 ## Optional iCloud Sync
 
-If you turn on iCloud Sync in Project File, WaveMod uses Apple’s CloudKit to sync saved projects, personal presets and the audio they reference to your private iCloud database. Active working music and Undo stay on your device. Turning sync off stops syncing on that device. To remove a synced item, delete it while sync is on so the deletion can reach other devices. Older copies may remain in recovery storage, exports or backups. You can manage your iCloud storage through Apple.
+If you turn on iCloud Sync in Project File, WaveMod uses Apple’s CloudKit to sync saved projects, personal presets and the audio they reference to your private iCloud database. This can include audio you generated and saved. Active working music and Undo stay on your device. Turning sync off stops syncing on that device. To remove a synced item, delete it while sync is on so the deletion can reach other devices. Older copies may remain in recovery storage, exports or backups. You can manage your iCloud storage through Apple.
 
 ## Optional usage data
 
-WaveMod collects feature counts and device activity counts only if you choose Share usage data. People who previously shared feature counts must opt in again before this expanded collection begins. You can continue without sharing and change your choice anytime in Project File → Usage Data. We use these counts solely to understand feature use, the device models and families running WaveMod, daily and monthly active installations, and app sessions across the WaveMod community. We never sell the counts or give them to third parties for their own use.
+WaveMod collects usage counts only if you turn on Share usage data on this device. If you previously agreed to share feature counts alone, WaveMod asks again before collecting the expanded reports. You can decline or change your choice at any time in Project File → Usage Data. We use these counts to understand which features people use, which devices run WaveMod and how often people return. We do not sell this data, use it for advertising or share it with third parties for their own use.
 
-Feature reports include feature names and counts, a calendar day, a format version and a random batch ID so retries count only once. Separate device activity reports include the hardware model identifier and device family, a calendar day, active-installation contributions and session counts, and their own random batch IDs. Active-installation contributions are counted once per local installation per day and month; reinstalling or resetting local app data can count as a new installation. These are installation counts, not counts of distinct people. Device activity and feature reports are aggregated separately; they do not connect feature use to a device model. Usage reports exclude music, recordings, project names, control values, email addresses, personal device names and persistent user or unique device IDs. Hardware model identifiers describe a model shared by many devices, not an individual device.
+**Feature reports** count actions such as opening Explore or Edit, recording with the microphone or keyboard, importing audio, editing loops and combining saved layer sets. We count selections of individual factory presets. For personal sounds, we count categories such as presets created with Describe a Sound, randomized in Waveform, started from scratch or edited from a factory preset.
 
-WaveMod uses Firebase App Check and Apple App Attest to verify uploads. Google Cloud Run receives reports and Firestore combines them into daily feature totals and separate device activity totals. Short-lived batch receipts prevent duplicate counts, and daily intake totals limit uploads. Google and Apple process technical information to operate these services. Network and security logs may include IP addresses, request times and response codes.
+We also count use of Collider, Accompaniment and Describe a Sound, including model installations, repairs and removals. Generation counts can distinguish successful runs, cancellations, failures, recovery attempts and stops due to heat.
 
-## Usage retention and withdrawal
+**Device activity reports** include your device family, such as iPhone or iPad, and a hardware model code shared by devices of that model. They count sessions and daily and monthly active installations. A gap of at least 30 minutes between recorded activities starts a new session. Each installation normally contributes once per day and once per month. Reinstalling the app, resetting its data or turning sharing off and back on can count an installation again.
 
-We currently keep feature and device activity totals for a few months to understand usage trends. Batch receipts and intake counts have shorter retention periods. Expired records are removed asynchronously. Infrastructure logs have their own security and operational retention settings.
+Both report types include the activity day in UTC, a format version and a random batch ID to prevent duplicate counting when an upload is retried. We store feature totals separately from device activity totals. Feature reports omit the hardware model. Device activity reports omit feature names.
 
-You can switch sharing off at any time in Project File → Usage Data. This stops collection and clears reports waiting on that device. An upload already in progress may have reached the server. Once counts are combined, we cannot identify which part of an aggregated total came from you or subtract it individually.
+Usage reports exclude music, prompts, recordings, generated audio, project and file names, personal preset names and IDs, control values, recording lengths, temperature readings and error messages. They also exclude email addresses, personal device names and persistent user or device IDs.
+
+## Upload verification and retention
+
+When sharing is on, WaveMod uses Google’s Firebase App Check and Apple’s App Attest to verify that uploads come from a genuine app installation. Google and Apple can process technical information about the app, device and verification request. Google Cloud Run receives the reports and Cloud Firestore stores the counts. Request logs can include IP addresses, request times and response codes. We use these logs for security and troubleshooting.
+
+WaveMod queues unsent reports on your device and discards reports outside a 30-day window when it next checks the queue. We set server records to expire after 90 days for aggregate totals and 33 days for duplicate-prevention receipts, measured from the reported day. Daily intake counts expire three days after receipt. Automatic deletion can take additional time. Our receiver request logs have a 30-day retention period. Google Cloud retains mandatory audit logs separately for 400 days.
+
+Turning sharing off stops collection and clears queued reports on this device. An upload or verification request already underway may finish. Verification credentials can remain in secure device storage. Once we combine counts, we cannot identify and remove one person’s contribution from the totals.
 
 ## Purchases and support
 
@@ -38,4 +54,4 @@ We use your correspondence to answer questions and investigate reports. We never
 
 For questions or to request deletion of personal information we can identify, such as a support email, contact [wavemodfeedback@gmail.com](mailto:wavemodfeedback@gmail.com). Please identify the correspondence you mean. You can delete your music in the app and manage synced copies and backups with Apple.
 
-We will update this policy and its date when our practices change. You can also read the [Apple privacy policy](https://www.apple.com/legal/privacy/) and [Google privacy policy](https://policies.google.com/privacy).
+We will update this policy and its date when our practices change. You can also read the [Apple privacy policy](https://www.apple.com/legal/privacy/) and [Google privacy policy](https://policies.google.com/privacy). Opening a link to an external site sends a request to that site, which handles it under its own privacy policy.
