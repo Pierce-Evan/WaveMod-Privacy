@@ -19,7 +19,8 @@ h1+p{margin-top:0;color:var(--quiet);font-size:.95rem}
 h2{font-size:1.4rem;margin:1.55em 0 .65em;padding-top:1.3em;border-top:1px solid var(--line)}
 a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:.07em}
 a:focus-visible{outline:2px solid;outline-offset:3px}
-svg{color:var(--accent);display:block}
+svg{display:block}
+@media(prefers-color-scheme:light){svg path{stroke:var(--accent)}}
 @media print{body{background:white;color:black;font:11pt/1.5 system-ui}main{max-width:none;padding:0}h2{break-after:avoid}p{orphans:3;widows:3}}
 p{margin:.65rem 0 1.15rem}
 .address{display:inline-block;font-weight:680;font-size:clamp(1rem,4vw,1.28rem);border-radius:12px;padding:.62em .95em;background:var(--accent);color:var(--page);text-decoration:none;max-width:100%}
@@ -29,7 +30,10 @@ footer{border-top:1px solid var(--line);margin-top:2.25rem;padding-top:1.5rem;co
 </head>
 <body>
 <main>
-<svg width="112" height="34" viewBox="0 0 112 34" aria-hidden="true"><path d="M3 17 Q10 17 15 9 T28 9 T41 17 C52 17 54 2 62 3 S74 31 82 31 S93 17 109 17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="42" viewBox="34 325 960 360" aria-hidden="true" focusable="false">
+  <path d="M 100 465 C 144 535 140 620 230 620 C 320 620 316 390 406 390 C 496 390 520 620 610 620 C 700 620 724 390 814 390 C 904 390 900 490 928 534"
+        fill="none" stroke="#66D4CF" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
 <h1>WaveMod Support</h1>
 <p>Help with WaveMod for iPhone and iPad</p>
 <p>Have a question, a bug to report, or an idea for WaveMod? Email Evan Pierce, the developer of WaveMod.</p>
