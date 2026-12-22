@@ -1,1 +1,1 @@
-# WaveMod-Privacy
+# WaveSpun privacy and support
